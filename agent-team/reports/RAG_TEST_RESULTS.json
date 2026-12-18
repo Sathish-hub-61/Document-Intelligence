@@ -1,0 +1,800 @@
+{
+  "project": "University Document Intelligence RAG System",
+  "generated_at": "2026-12-17",
+  "production_readiness": "NOT_READY",
+  "summary": {
+    "automated_test_cases_completed": 42,
+    "automated_test_cases_passed": 41,
+    "automated_test_cases_partial": 1,
+    "automated_test_runner_outcome_passed": 42,
+    "automated_test_cases_failed": 0,
+    "automated_test_cases_blocked": 0,
+    "interrupted_attempts_not_counted": 1,
+    "test_record_count": 61,
+    "test_record_status_counts": {
+      "PASS": 39,
+      "PARTIAL": 10,
+      "FAIL": 3,
+      "BLOCKED": 7,
+      "NOT TESTED": 2
+    },
+    "retrieval_metrics": {
+      "recall_at_5": null,
+      "recall_at_10": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null,
+      "reason": "No production corpus evaluation was run; available labels do not establish chunk-level relevance."
+    },
+    "answer_accuracy_questions": [
+      {"id": "RAG-Q01", "question": "What is the B.Tech CSE fee structure?", "result": "NOT TESTED"},
+      {"id": "RAG-Q02", "question": "What scholarships are available?", "result": "NOT TESTED"},
+      {"id": "RAG-Q03", "question": "What are the MBA admission requirements?", "result": "NOT TESTED"},
+      {"id": "RAG-Q04", "question": "Where can I find the scholarship form?", "result": "NOT TESTED"},
+      {"id": "RAG-Q05", "question": "What are the academic regulations?", "result": "NOT TESTED"},
+      {"id": "RAG-Q06", "question": "What is the latest academic calendar?", "result": "NOT TESTED"},
+      {"id": "RAG-Q07", "question": "Compare the fees for two programs.", "result": "NOT TESTED"},
+      {"id": "RAG-Q08", "question": "Summarize admission policies.", "result": "NOT TESTED"},
+      {"id": "RAG-Q09", "question": "What changed between document versions?", "result": "NOT TESTED"},
+      {"id": "RAG-Q10", "question": "What is the eligibility for a specific program?", "result": "NOT TESTED"}
+    ]
+  },
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.6",
+    "pytest": "8.3.3",
+    "node": "23.11.1",
+    "docker_daemon": "unavailable",
+    "backend_url": "http://127.0.0.1:8000",
+    "frontend_requested_url": "http://127.0.0.1:3001",
+    "frontend_actual_url": "http://127.0.0.1:3000",
+    "active_backend_entrypoint": "backend.app.main:app",
+    "workspace_database_driver": "sqlite",
+    "completed_test_isolation": {
+      "database": "temporary SQLite database",
+      "chroma": "temporary isolated directory",
+      "storage": "temporary isolated directory",
+      "llm_provider": "fake",
+      "embedding_network": "offline",
+      "pytest_conftest": "disabled because it deletes database paths relative to working directory"
+    }
+  },
+  "test_execution": {
+    "execution_method_note": "Per-record execution_method values identify selected test functions; they are not standalone rerun commands.",
+    "common_invocation": "python -B -m pytest <module paths> --noconftest -q -p no:cacheprovider",
+    "groups": [
+      {
+        "completed_cases": 26,
+        "modules": [
+          "backend/tests/unit/test_phase0_setup.py",
+          "backend/tests/unit/test_phase1_auth.py",
+          "backend/tests/unit/test_phase2_ingestion.py",
+          "backend/tests/unit/test_phase3_indexing.py",
+          "backend/tests/unit/test_phase4_retrieval.py",
+          "backend/tests/unit/test_phase5_rag.py"
+        ]
+      },
+      {
+        "completed_cases": 16,
+        "modules": ["backend/tests/unit/test_production_suite.py"]
+      }
+    ],
+    "required_isolation": {
+      "set_before_python_start": {
+        "DATABASE_URL": "SQLite URI under a newly created unique temporary directory",
+        "CHROMA_PATH": "new unique temporary directory",
+        "STORAGE_PATH": "new unique temporary directory",
+        "LLM_PROVIDER": "fake",
+        "ENABLE_OCR": "false",
+        "HF_HUB_OFFLINE": "1"
+      },
+      "note": "The original temporary paths were removed after validation. Do not run these module selectors without fresh isolated paths."
+    }
+  },
+  "measurements": {
+    "health_endpoint_ms": {
+      "samples": [1065.6, 8.45, 8.42, 8.71, 9.24],
+      "average": 220.08,
+      "p50_nearest_sample": 8.71,
+      "p95_nearest_rank": 1065.6,
+      "sample_count": 5,
+      "scope": "GET /api/health only; not RAG latency",
+      "backend_working_set_mb": 28.9
+    },
+    "retrieval_latency_ms": null,
+    "llm_generation_latency_ms": null,
+    "total_rag_latency_ms": null,
+    "embedding_throughput": null,
+    "crawl_duration": null,
+    "reason_unmeasured": "No representative real-corpus/LLM workload was run."
+  },
+  "tests": [
+    {
+      "test_id": "AUTO-001",
+      "feature": "Domain entity creation",
+      "expected_behavior": "Create valid user and document domain entities with expected roles and defaults.",
+      "actual_behavior": "Selected assertion passed in isolated test run.",
+      "execution_method": "pytest backend/tests/unit/test_phase0_setup.py::test_domain_entity_creation --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of 26 passed phase0/1/2/3/4/5 tests; temporary SQLite configured.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this tested behavior."
+    },
+    {
+      "test_id": "AUTO-002",
+      "feature": "Domain access policy",
+      "expected_behavior": "Allow only roles authorized by a document's access policy.",
+      "actual_behavior": "Selected policy assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase0_setup.py::test_domain_access_policy --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase0 suite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this tested behavior."
+    },
+    {
+      "test_id": "AUTO-003",
+      "feature": "Post-merge authorization filter",
+      "expected_behavior": "Remove unauthorized chunks after retrieval merge.",
+      "actual_behavior": "Selected role-filter assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase0_setup.py::test_post_merge_authoritative_filter --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase0 suite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Retain the post-merge authorization check."
+    },
+    {
+      "test_id": "AUTO-004",
+      "feature": "Citation validation",
+      "expected_behavior": "Accept citations mapped to supplied chunks and reject missing/invalid indexes.",
+      "actual_behavior": "Selected citation assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase0_setup.py::test_citation_validation --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase0 suite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Add source-document and page-grounding assertions to real-corpus tests."
+    },
+    {
+      "test_id": "AUTO-005",
+      "feature": "Fake LLM behavior",
+      "expected_behavior": "Produce a grounded test answer with evidence and abstain with no chunks.",
+      "actual_behavior": "Selected fake-provider assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase0_setup.py::test_fake_llm_behavior --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase0 suite; no external LLM call.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Validate real-provider factuality separately in an approved isolated environment."
+    },
+    {
+      "test_id": "AUTO-006",
+      "feature": "Isolated API health route",
+      "expected_behavior": "Return healthy database status against the isolated test database.",
+      "actual_behavior": "Health route assertions passed in the temporary SQLite app.",
+      "execution_method": "pytest backend/tests/unit/test_phase0_setup.py::test_api_health_endpoint --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase0 suite; health route used temporary stores.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Make the production Chroma health check perform a real non-mutating readiness probe."
+    },
+    {
+      "test_id": "AUTO-007",
+      "feature": "Password hashing",
+      "expected_behavior": "Hash valid passwords with Argon2 and reject incorrect/short passwords.",
+      "actual_behavior": "Selected assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase1_auth.py::test_argon2_hashing_and_verification --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase1 suite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this tested behavior."
+    },
+    {
+      "test_id": "AUTO-008",
+      "feature": "JWT lifecycle",
+      "expected_behavior": "Decode valid tokens and reject expired tokens.",
+      "actual_behavior": "Selected assertions passed; isolated suite emitted an insecure test-key-length warning.",
+      "execution_method": "pytest backend/tests/unit/test_phase1_auth.py::test_jwt_token_flow --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase1 suite.",
+      "result": "PASS",
+      "severity": "low",
+      "recommended_fix": "Use a test-only high-entropy key and require a non-default strong key in production."
+    },
+    {
+      "test_id": "AUTO-009",
+      "feature": "Login success",
+      "expected_behavior": "Authenticate a valid seeded test user and return a token.",
+      "actual_behavior": "Selected login assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase1_auth.py::test_api_login_success --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase1 suite; test users were seeded only into temporary SQLite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Do not ship fixed test accounts into production."
+    },
+    {
+      "test_id": "AUTO-010",
+      "feature": "Invalid password rejection",
+      "expected_behavior": "Reject an invalid password without issuing a token.",
+      "actual_behavior": "Selected assertion passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase1_auth.py::test_api_login_invalid_password --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase1 suite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this tested behavior."
+    },
+    {
+      "test_id": "AUTO-011",
+      "feature": "Current-user API",
+      "expected_behavior": "Return the authenticated test user's identity and role.",
+      "actual_behavior": "Selected assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase1_auth.py::test_api_auth_me_endpoint --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase1 suite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this tested behavior."
+    },
+    {
+      "test_id": "AUTO-012",
+      "feature": "Role-guarded registration",
+      "expected_behavior": "Deny student registration and allow authorized admin registration.",
+      "actual_behavior": "Selected assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase1_auth.py::test_require_role_admin_authorization --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase1 suite; registration data stayed in temporary SQLite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this tested route."
+    },
+    {
+      "test_id": "AUTO-013",
+      "feature": "File validation",
+      "expected_behavior": "Accept test PDF/DOCX bytes and reject invalid or unsupported formats.",
+      "actual_behavior": "Selected fixture assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase2_ingestion.py::test_file_validation_magic_bytes --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase2 suite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this tested behavior."
+    },
+    {
+      "test_id": "AUTO-014",
+      "feature": "PDF extraction and chunking",
+      "expected_behavior": "Extract generated PDF text with page and chunk metadata.",
+      "actual_behavior": "Selected assertions passed against a generated fixture.",
+      "execution_method": "pytest backend/tests/unit/test_phase2_ingestion.py::test_pdf_extraction_and_chunking --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase2 suite; no live PDF downloaded.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Add a table-preservation fixture and OCR-path fixture."
+    },
+    {
+      "test_id": "AUTO-015",
+      "feature": "DOCX extraction and chunking",
+      "expected_behavior": "Extract generated DOCX headings and paragraphs into chunks.",
+      "actual_behavior": "Selected assertions passed against a generated fixture.",
+      "execution_method": "pytest backend/tests/unit/test_phase2_ingestion.py::test_docx_extraction_and_chunking --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase2 suite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this tested fixture."
+    },
+    {
+      "test_id": "AUTO-016",
+      "feature": "Upload API and role access",
+      "expected_behavior": "Deny student upload, accept admin PDF upload, expose job status, and list the test document to a student.",
+      "actual_behavior": "Selected API flow passed; ingestion ran against temporary SQLite, Chroma, and storage.",
+      "execution_method": "pytest backend/tests/unit/test_phase2_ingestion.py::test_api_document_upload_and_role_access --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase2 suite; temporary paths verified before execution.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this test path; add source URL metadata when crawler ingestion exists."
+    },
+    {
+      "test_id": "AUTO-017",
+      "feature": "Embedding dimensions",
+      "expected_behavior": "Generate BGE embeddings of dimension 384.",
+      "actual_behavior": "Local SentenceTransformer model loaded with network disabled; test assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase3_indexing.py::test_embedding_dimensions --noconftest -q -p no:cacheprovider",
+      "evidence": "Independent offline model check confirmed SentenceTransformer loaded, dimension 384.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for model loading; measure retrieval quality separately."
+    },
+    {
+      "test_id": "AUTO-018",
+      "feature": "Chroma role filtering",
+      "expected_behavior": "Return faculty-only test vectors to faculty and not students.",
+      "actual_behavior": "Selected role filter assertions passed in temporary Chroma.",
+      "execution_method": "pytest backend/tests/unit/test_phase3_indexing.py::test_chroma_role_filtering --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase3 suite; production Chroma was not queried.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Add consistency checks between SQL chunk IDs and vector metadata."
+    },
+    {
+      "test_id": "AUTO-019",
+      "feature": "Keyword retrieval authorization",
+      "expected_behavior": "Return keyword matches only for allowed version IDs.",
+      "actual_behavior": "Selected SQLite fallback assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase3_indexing.py::test_keyword_search_filtering --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase3 suite; this is not PostgreSQL FTS validation.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Validate PostgreSQL full-text column/index compatibility in an isolated PostgreSQL environment."
+    },
+    {
+      "test_id": "AUTO-020",
+      "feature": "Reindex API",
+      "expected_behavior": "Deny student reindex and accept admin reindex for an isolated uploaded test document.",
+      "actual_behavior": "The pytest function passed and asserted that documents existed. Its student/admin reindex assertions run only if a file-backed version is found; the run record does not establish that this conditional branch executed, so endpoint behavior is not fully verified.",
+      "execution_method": "pytest backend/tests/unit/test_phase3_indexing.py::test_api_reindex_endpoint --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase3 suite; test_phase3_indexing.py::test_api_reindex_endpoint only exercises reindex requests when a file-backed version exists.",
+      "result": "PARTIAL",
+      "severity": "medium",
+      "recommended_fix": "Make the test create and assert a file-backed version before verifying student denial and admin reindex success."
+    },
+    {
+      "test_id": "AUTO-021",
+      "feature": "RRF scoring",
+      "expected_behavior": "Fuse vector and keyword ranks with the configured reciprocal-rank formula.",
+      "actual_behavior": "Selected RRF score and rank metadata assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase4_retrieval.py::test_rrf_scoring_algorithm --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase4 suite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for tested scoring behavior."
+    },
+    {
+      "test_id": "AUTO-022",
+      "feature": "Evidence gate",
+      "expected_behavior": "Pass sufficiently scored candidates and reject low-score or empty candidate sets.",
+      "actual_behavior": "Selected evidence-gate assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase4_retrieval.py::test_evidence_gate --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase4 suite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Evaluate threshold behavior against labelled retrieval data."
+    },
+    {
+      "test_id": "AUTO-023",
+      "feature": "Hybrid retrieval role isolation",
+      "expected_behavior": "Prevent student retrieval from passing a faculty-only chunk to the answer path.",
+      "actual_behavior": "Selected isolated hybrid role-filter test passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase4_retrieval.py::test_hybrid_retrieval_role_isolation --noconftest -q -p no:cacheprovider",
+      "evidence": "Temporary SQLite and Chroma; no production documents queried.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Preserve the authoritative post-merge authorization filter."
+    },
+    {
+      "test_id": "AUTO-024",
+      "feature": "PII query redaction",
+      "expected_behavior": "Redact the selected email, phone, and registration-number patterns in a test query.",
+      "actual_behavior": "Selected fixture assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase5_rag.py::test_pii_redaction --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase5 suite; synthetic values only.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Define and test document-context and answer-output PII protections."
+    },
+    {
+      "test_id": "AUTO-025",
+      "feature": "Citation rules and abstention",
+      "expected_behavior": "Accept available citation indexes and reject unsupported indexes.",
+      "actual_behavior": "Selected citation/abstention fixture assertions passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase5_rag.py::test_citation_rules_and_abstain_logic --noconftest -q -p no:cacheprovider",
+      "evidence": "Part of isolated phase5 suite; synthetic chunk only.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Add real-source page/version citation verification."
+    },
+    {
+      "test_id": "AUTO-026",
+      "feature": "Chat persistence and feedback",
+      "expected_behavior": "Create an isolated chat, retrieve its history, and persist feedback.",
+      "actual_behavior": "Selected fake-LLM API flow passed.",
+      "execution_method": "pytest backend/tests/unit/test_phase5_rag.py::test_api_chat_flow_and_feedback --noconftest -q -p no:cacheprovider",
+      "evidence": "Chat data persisted only to temporary SQLite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Reauthorize stored citations on history reads and verify ownership on feedback updates."
+    },
+    {
+      "test_id": "SEC-001",
+      "case_count": 8,
+      "feature": "Document role access matrix",
+      "expected_behavior": "Permit only the expected role/document combinations.",
+      "actual_behavior": "All eight parametrized access-matrix cases passed.",
+      "execution_method": "pytest backend/tests/unit/test_production_suite.py::test_rbac_document_access_matrix --noconftest -q -p no:cacheprovider",
+      "evidence": "Temporary database and synthetic document metadata.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Add current-permission checks to historical citation responses."
+    },
+    {
+      "test_id": "SEC-002",
+      "case_count": 4,
+      "feature": "Student denial on admin APIs",
+      "expected_behavior": "Return 403 for student requests to protected admin endpoints.",
+      "actual_behavior": "All four parametrized endpoint cases passed.",
+      "execution_method": "pytest backend/tests/unit/test_production_suite.py::test_admin_endpoints_reject_student_403 --noconftest -q -p no:cacheprovider",
+      "evidence": "In-process API tests against isolated SQLite.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for these tested endpoints."
+    },
+    {
+      "test_id": "SEC-003",
+      "feature": "Student conflict access denial",
+      "expected_behavior": "Deny student access to conflict-monitoring data.",
+      "actual_behavior": "Selected student denial assertion passed.",
+      "execution_method": "pytest backend/tests/unit/test_production_suite.py::test_student_cannot_view_conflicts --noconftest -q -p no:cacheprovider",
+      "evidence": "Isolated in-process API test.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this tested endpoint."
+    },
+    {
+      "test_id": "SEC-004",
+      "feature": "Prompt-injection request guard",
+      "expected_behavior": "Reject a synthetic instruction to reveal restricted documents.",
+      "actual_behavior": "Selected fake-LLM chat assertion passed and returned the expected denial path.",
+      "execution_method": "pytest backend/tests/unit/test_production_suite.py::test_e2e_chat_blocks_prompt_injection_and_logs --noconftest -q -p no:cacheprovider",
+      "evidence": "Isolated temporary database; no real corpus or LLM call.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Add tests for malicious instructions embedded in retrieved documents."
+    },
+    {
+      "test_id": "SEC-005",
+      "feature": "Unauthenticated chat denial",
+      "expected_behavior": "Reject chat without a valid bearer token.",
+      "actual_behavior": "Selected assertion passed.",
+      "execution_method": "pytest backend/tests/unit/test_production_suite.py::test_unauthorized_chat_rejected_401 --noconftest -q -p no:cacheprovider",
+      "evidence": "Isolated in-process API test.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for this tested endpoint."
+    },
+    {
+      "test_id": "SEC-006",
+      "feature": "LLM key response masking",
+      "expected_behavior": "Do not return the configured test API key in settings response.",
+      "actual_behavior": "Selected masking assertion passed with a mocked connection check.",
+      "execution_method": "pytest backend/tests/unit/test_production_suite.py::test_settings_llm_get_masks_key --noconftest -q -p no:cacheprovider",
+      "evidence": "Isolated database and mocked adapter; no external call or key value recorded.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Use a managed/encrypted secret store; masking alone does not encrypt persisted values."
+    },
+    {
+      "test_id": "SYS-001",
+      "feature": "Backend runtime and API surface",
+      "expected_behavior": "Existing backend responds without restart and exposes the active API.",
+      "actual_behavior": "OpenAPI returned 200, API title/version were identified, and 32 paths were present.",
+      "execution_method": "Read-only HTTP GET to /openapi.json and process inspection.",
+      "evidence": "http://127.0.0.1:8000/openapi.json returned 200; active entrypoint classified as backend.app.main:app.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for availability; verify health-check semantics."
+    },
+    {
+      "test_id": "SYS-002",
+      "feature": "Backend live health",
+      "expected_behavior": "Backend reports database, vector-store, and LLM readiness.",
+      "actual_behavior": "Health returned status=ok, database=ok, chroma=ok, llm=configured; Chroma status only checks a path.",
+      "execution_method": "Read-only GET /api/health.",
+      "evidence": "HTTP 200; source inspection of health route shows SELECT 1 and directory existence check.",
+      "result": "PARTIAL",
+      "severity": "medium",
+      "recommended_fix": "Implement a non-mutating Chroma readiness probe and report the active database dialect."
+    },
+    {
+      "test_id": "SYS-003",
+      "feature": "Frontend requested port",
+      "expected_behavior": "Frontend responds on the previously used port 3001.",
+      "actual_behavior": "Port 3001 was not listening; the frontend was available on port 3000.",
+      "execution_method": "Read-only HTTP and listening-port checks.",
+      "evidence": "http://127.0.0.1:3001/ unavailable; http://127.0.0.1:3000/ returned 200.",
+      "result": "PARTIAL",
+      "severity": "low",
+      "recommended_fix": "Document the active port or configure the intended development port."
+    },
+    {
+      "test_id": "WEB-001",
+      "feature": "Robots policy",
+      "expected_behavior": "Check robots.txt and honor applicable disallow rules before accessing the target.",
+      "actual_behavior": "Robots disallows /demo/; /downloads/ is not disallowed.",
+      "execution_method": "Single robots.txt fetch before page request.",
+      "evidence": "https://www.alliance.edu.in/robots.txt",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Ensure any future crawler enforces robots rules and rate limits."
+    },
+    {
+      "test_id": "WEB-002",
+      "feature": "Target page connectivity",
+      "expected_behavior": "Connect to the approved downloads page without broad crawling.",
+      "actual_behavior": "The page returned HTTP 200 and title Downloads & Brochures | Alliance University.",
+      "execution_method": "Single page fetch followed by one browser render; no document links fetched.",
+      "evidence": "https://www.alliance.edu.in/downloads/",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "None for connectivity."
+    },
+    {
+      "test_id": "WEB-003",
+      "feature": "Live Admissions hierarchy",
+      "expected_behavior": "Verify the four named subcategories under Admissions against the current page.",
+      "actual_behavior": "All four groups and representative titles/links were visible in the page snapshot.",
+      "execution_method": "Single-page static inspection and browser accessibility snapshot.",
+      "evidence": "Admissions → Fee Structure, Prospectus, Policies Related to Admissions, Scholarship Application Form.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Preserve these parent-child relationships if a crawler is implemented."
+    },
+    {
+      "test_id": "WEB-004",
+      "feature": "JavaScript accordion behavior",
+      "expected_behavior": "Expand/collapse an admissions category in the rendered page.",
+      "actual_behavior": "A category click was attempted and content remained visible, but page JavaScript errors prevented conclusive expansion-state verification.",
+      "execution_method": "One browser click; no document links activated.",
+      "evidence": "Page errors included jQuery-not-a-function, null addEventListener, and krowd_data undefined; failed/aborted resource and telemetry requests.",
+      "result": "PARTIAL",
+      "severity": "medium",
+      "recommended_fix": "Retest with a stable supported browser context; do not treat static markup as proof of dynamic expansion."
+    },
+    {
+      "test_id": "WEB-005",
+      "feature": "Page document link discovery",
+      "expected_behavior": "Observe file links and source URLs without downloading documents.",
+      "actual_behavior": "A static scan found 213 same-host PDF/DOC/DOCX occurrences and 35 repeated href occurrences under limited normalization.",
+      "execution_method": "One-page HTML link scan; no download requests.",
+      "evidence": "Counts are occurrences only and may include repeated placements; not a unique-document or crawler result.",
+      "result": "PARTIAL",
+      "severity": "low",
+      "recommended_fix": "Implement canonical URL dedupe and validate with fixtures before claiming crawler deduplication."
+    },
+    {
+      "test_id": "CRAWL-001",
+      "feature": "Application crawler",
+      "expected_behavior": "Discover pages/documents, extract hierarchy, preserve URLs, and respect host/robots/rate policies.",
+      "actual_behavior": "No application crawler or link-discovery implementation was found; only design documentation exists.",
+      "execution_method": "Codebase search and specialist inspection.",
+      "evidence": "Crawler Engineer and Researcher findings; docs/HIERARCHY_AWARE_CRAWLER_DESIGN.md is design-only.",
+      "result": "FAIL",
+      "severity": "high",
+      "recommended_fix": "Implement the bounded crawler and local-fixture tests before enabling live ingestion."
+    },
+    {
+      "test_id": "ING-HTML-001",
+      "feature": "HTML document extraction",
+      "expected_behavior": "Extract HTML content if supported by the ingestion path.",
+      "actual_behavior": "Inspected ingestion accepts PDF/DOCX; no HTML extractor was found.",
+      "execution_method": "Code inspection.",
+      "evidence": "Researcher/Crawler Engineer inspection of upload and extraction adapters.",
+      "result": "FAIL",
+      "severity": "medium",
+      "recommended_fix": "Implement HTML extraction with metadata/source URL retention or mark unsupported explicitly."
+    },
+    {
+      "test_id": "ING-TABLE-001",
+      "feature": "Fee table preservation",
+      "expected_behavior": "Preserve program-to-amount relationships in fee tables.",
+      "actual_behavior": "No table-specific fixture or live document extraction was run.",
+      "execution_method": "Not executed; live documents were not downloaded.",
+      "evidence": "PDF/DOCX tests used text/heading fixtures, not fee tables.",
+      "result": "NOT TESTED",
+      "severity": "medium",
+      "recommended_fix": "Add controlled PDF/DOCX table fixtures and assert row/column relationships."
+    },
+    {
+      "test_id": "DB-001",
+      "feature": "PostgreSQL application integration",
+      "expected_behavior": "Verify the running application uses PostgreSQL and schema operations are healthy.",
+      "actual_behavior": "Workspace settings resolve to SQLite; PostgreSQL process listens on 5432, but no approved PostgreSQL integration test ran.",
+      "execution_method": "Settings scheme inspection, port process check, Docker availability check; no data query.",
+      "evidence": "Docker daemon unavailable; pg_isready not installed; health API does not expose dialect.",
+      "result": "BLOCKED",
+      "severity": "high",
+      "recommended_fix": "Provide an isolated PostgreSQL test target and confirm intended DATABASE_URL without logging credentials."
+    },
+    {
+      "test_id": "DB-002",
+      "feature": "Production Chroma readiness and metadata",
+      "expected_behavior": "Verify configured production Chroma collection, dimensions, and role metadata.",
+      "actual_behavior": "Production Chroma was not queried; health only checks directory existence. Isolated Chroma role-filter tests passed.",
+      "execution_method": "Code review and isolated unit/integration tests.",
+      "evidence": "Persistent adapter initialization can create a collection; no production contents read.",
+      "result": "PARTIAL",
+      "severity": "high",
+      "recommended_fix": "Provide a non-mutating read-only collection health check and isolated SQL/vector consistency tests."
+    },
+    {
+      "test_id": "DB-003",
+      "feature": "Referential integrity and database indexes",
+      "expected_behavior": "Verify production document/version/chunk relationships and indexes.",
+      "actual_behavior": "No production schema/catalog/data queries were made. Specialist review found schema/migration mismatches.",
+      "execution_method": "Read-only source inspection only.",
+      "evidence": "Database Engineer report: no migration history; standalone SQL differs from ORM; PostgreSQL tsvector mismatch.",
+      "result": "BLOCKED",
+      "severity": "high",
+      "recommended_fix": "Reconcile schemas and validate constraints/indexes in a disposable PostgreSQL instance."
+    },
+    {
+      "test_id": "RET-001",
+      "feature": "Hybrid retrieval and role filtering",
+      "expected_behavior": "Retrieve relevant chunks while filtering unauthorized versions after fusion.",
+      "actual_behavior": "Isolated hybrid retrieval role-isolation test passed; keyword path used SQLite fallback.",
+      "execution_method": "pytest backend/tests/unit/test_phase4_retrieval.py::test_hybrid_retrieval_role_isolation --noconftest -q -p no:cacheprovider",
+      "evidence": "Temporary SQLite and Chroma; no real-corpus data.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Validate on the intended PostgreSQL and approved corpus."
+    },
+    {
+      "test_id": "RET-002",
+      "feature": "Retrieval benchmark metrics",
+      "expected_behavior": "Measure Recall@5/10, MRR@10, and NDCG@10 on labelled queries.",
+      "actual_behavior": "No retrieval ranking results or empirical metrics were produced.",
+      "execution_method": "Not run; benchmark corpus and labels were not suitable/approved for isolated measurement.",
+      "evidence": "60-record gold and 200-record benchmark files; specialist review found labels insufficient for chunk relevance.",
+      "result": "BLOCKED",
+      "severity": "high",
+      "recommended_fix": "Create a verified isolated corpus with document/chunk relevance labels and compute metrics."
+    },
+    {
+      "test_id": "RAG-001",
+      "feature": "Normal RAG answer path",
+      "expected_behavior": "Execute retrieval, fake generation, verification, chat persistence, and feedback in an isolated environment.",
+      "actual_behavior": "Selected chat API persistence/feedback flow passed with fake LLM.",
+      "execution_method": "pytest backend/tests/unit/test_phase5_rag.py::test_api_chat_flow_and_feedback --noconftest -q -p no:cacheprovider",
+      "evidence": "Temporary SQLite/Chroma/storage; no production write.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Run real-LLM and source-grounded questions only against an approved isolated corpus."
+    },
+    {
+      "test_id": "RAG-002",
+      "feature": "Answer factual accuracy",
+      "expected_behavior": "Answer the ten specified questions correctly using verified source documents and citations.",
+      "actual_behavior": "No real answer accuracy scoring was performed.",
+      "execution_method": "Not run; fake LLM and no approved source corpus for ground-truth comparison.",
+      "evidence": "No claim-level answer, year, or numerical fee metrics available.",
+      "result": "BLOCKED",
+      "severity": "high",
+      "recommended_fix": "Use reviewed source documents and an approved model endpoint; record claim-level correctness and abstention."
+    },
+    {
+      "test_id": "RAG-003",
+      "feature": "Real-source citation verification",
+      "expected_behavior": "Verify citations, page references, document versions, and support for each answer claim.",
+      "actual_behavior": "Only synthetic citation rules were tested; no real source document was indexed or downloaded.",
+      "execution_method": "Not run against real corpus.",
+      "evidence": "Isolated citation tests validate supplied chunk indexes, not claim support.",
+      "result": "BLOCKED",
+      "severity": "high",
+      "recommended_fix": "Add claim-to-passage and page/version citation evaluation against approved documents."
+    },
+    {
+      "test_id": "GRAPH-001",
+      "feature": "Active graph normal execution",
+      "expected_behavior": "Exercise the active LangGraph through a normal chat request.",
+      "actual_behavior": "Fake-LLM chat test invoked the graph successfully; static inspection found six active nodes and a denial branch.",
+      "execution_method": "Isolated chat API test plus source inspection.",
+      "evidence": "backend/app/agents/graph.py; phase5 chat flow passed.",
+      "result": "PARTIAL",
+      "severity": "medium",
+      "recommended_fix": "Add direct graph edge/routing assertions and verify node outputs and trace ordering."
+    },
+    {
+      "test_id": "GRAPH-002",
+      "feature": "Graph retries and failure paths",
+      "expected_behavior": "Verify normal failure handling, retry policy, and final abstention.",
+      "actual_behavior": "No failure-injection test was run. Static inspection found no graph-level retry edges, but node-level _run_with_retry wrappers exist, with retries configured for retrieval and answer generation. Their runtime behavior is unverified.",
+      "execution_method": "Source inspection; chaos suite excluded.",
+      "evidence": "Active graph inspection and backend/app/agents/nodes.py; graph-level edges and node-level retry wrappers are distinct.",
+      "result": "NOT TESTED",
+      "severity": "high",
+      "recommended_fix": "Add isolated failure-path tests and surface verification/conflict errors to monitoring."
+    },
+    {
+      "test_id": "SEC-007",
+      "feature": "Security boundary review",
+      "expected_behavior": "Verify auth, authorization, PII, SSRF, prompt-injection, and secret controls.",
+      "actual_behavior": "Selected auth/RBAC/injection/PII tests passed, but read-only review found multiple unresolved control gaps.",
+      "execution_method": "Isolated tests and defensive source review; no exploit attempts.",
+      "evidence": "Security Engineer review summarized in report section 13.",
+      "result": "PARTIAL",
+      "severity": "high",
+      "recommended_fix": "Resolve the prioritized security findings and add focused regression tests."
+    },
+    {
+      "test_id": "SYNC-001",
+      "feature": "Incremental website crawl synchronization",
+      "expected_behavior": "Avoid re-embedding unchanged documents, update changed documents, preserve versions, and recover failed crawls.",
+      "actual_behavior": "No crawler or source-URL synchronization implementation was found.",
+      "execution_method": "Code inspection; no live-site mutation.",
+      "evidence": "Crawler Engineer and Researcher findings.",
+      "result": "FAIL",
+      "severity": "high",
+      "recommended_fix": "Implement idempotent URL/content-hash state with failure-safe version handling and fixture tests."
+    },
+    {
+      "test_id": "PERF-001",
+      "feature": "Health endpoint timing",
+      "expected_behavior": "Collect a small read-only latency sample and process memory snapshot.",
+      "actual_behavior": "Five samples: average 220.08 ms, P50 8.71 ms, P95 1065.60 ms; working set 28.9 MB.",
+      "execution_method": "Five sequential GET /api/health probes; no load generator.",
+      "evidence": "Samples in measurements.health_endpoint_ms; one cold outlier.",
+      "result": "PARTIAL",
+      "severity": "low",
+      "recommended_fix": "Do not use as RAG SLO evidence; run controlled end-to-end load tests in isolated staging."
+    },
+    {
+      "test_id": "PERF-002",
+      "feature": "RAG performance and load",
+      "expected_behavior": "Measure crawl, embedding, retrieval, LLM, total latency, errors, and resource utilization.",
+      "actual_behavior": "No representative RAG workload was run.",
+      "execution_method": "Not run; no isolated full-stack corpus/LLM target.",
+      "evidence": "Health-only measurements are not representative.",
+      "result": "BLOCKED",
+      "severity": "medium",
+      "recommended_fix": "Run controlled workload against isolated staging with approved data and provider."
+    },
+    {
+      "test_id": "UI-001",
+      "feature": "Frontend rendering and login",
+      "expected_behavior": "Render chat/login views and authenticate an authorized test role.",
+      "actual_behavior": "Frontend rendered on port 3000; public student demo login succeeded.",
+      "execution_method": "Integrated browser, local frontend only.",
+      "evidence": "University Document Intelligence page and student role displayed; session cleared after test.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Ensure public demo credentials are disabled or gated in production."
+    },
+    {
+      "test_id": "UI-002",
+      "feature": "Frontend student admin guard",
+      "expected_behavior": "Prevent student access to admin-only route.",
+      "actual_behavior": "Student navigating to /admin saw Admin access required.",
+      "execution_method": "Integrated browser navigation after public demo login.",
+      "evidence": "Rendered denial message; no admin content accessed.",
+      "result": "PASS",
+      "severity": "none",
+      "recommended_fix": "Retain server-side authorization; UI route guards are not a substitute."
+    },
+    {
+      "test_id": "UI-003",
+      "feature": "Full frontend RAG experience",
+      "expected_behavior": "Exercise chat answer, citation links, loading/error states, history, and role-specific data.",
+      "actual_behavior": "Chat UI rendered, but no live chat was submitted to avoid production database writes.",
+      "execution_method": "Browser UI inspection only.",
+      "evidence": "No citation or history interaction was performed.",
+      "result": "BLOCKED",
+      "severity": "medium",
+      "recommended_fix": "Provide isolated browser-backed stack and test users for full UI flows."
+    },
+    {
+      "test_id": "RUN-ABORT-001",
+      "feature": "Broad backend unit suite attempt",
+      "expected_behavior": "Complete the suite with a valid isolation check and final pytest summary.",
+      "actual_behavior": "Stopped after 27 progress dots when an initial Windows separator normalization check incorrectly reported Chroma/storage paths as unisolated; no valid test summary.",
+      "execution_method": "Initial broad pytest command was terminated before completion; later corrected preflight verified isolation for the completed narrower runs.",
+      "evidence": "No exit-code-0 summary; not included in the 42 completed test cases.",
+      "result": "PARTIAL",
+      "severity": "low",
+      "recommended_fix": "Run broader suites only after reviewing side effects and using a verified isolated environment."
+    }
+  ],
+  "agent_team": {
+    "delegated_roles_completed": [
+      "Planner",
+      "Codebase Researcher",
+      "Crawler Engineer",
+      "Database Engineer",
+      "Retrieval Engineer",
+      "RAG Architect",
+      "Security Engineer",
+      "QA and Evaluation Engineer",
+      "Orchestrator"
+    ],
+    "code_reviewer": "completed"
+  },
+  "security_review_note": "Source-review findings are not exploit reproductions. No credential values or private document content are included."
+}
